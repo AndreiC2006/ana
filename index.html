@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Ana ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a1a 0%, #4a0e2e 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            max-width: 380px;
+            width: 85%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .buttons { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            margin-top: 20px; 
+            width: 100%;
+            align-items: center;
+        }
+        
+        button {
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            z-index: 20; /* Forțează butoanele să fie deasupra oricărui strat invizibil */
+            transition: transform 0.3s ease;
+        }
+
+        .btn-main { background: #ff2e63; color: white; }
+        .btn-secondary { background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+        
+        #noBtn { 
+            background: rgba(255, 255, 255, 0.1); 
+            color: white; 
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hidden { display: none !important; }
+        .letter-text { font-style: italic; font-size: 14px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="step1">
+        <h1 style="font-size: 40px; margin: 0;">❤️</h1>
+        <h1>Ana,</h1>
+        <p>Vrei să fii partenera mea de Valentine's Day? 🌹</p>
+        <div class="buttons">
+            <button class="btn-secondary" onclick="showLetter()">✉️ Deschide scrisoarea</button>
+            <button id="yesBtn" class="btn-main" onclick="celebrate()">Da, vreau!</button>
+            <button id="noBtn" onclick="handleNoEffect()">Nu</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="stepLetter">
+        <h1>Pentru tine</h1>
+        <img src="https://i.postimg.cc/3wdm3cTd/IMG-5923.jpg" class="photo-frame">
+        <div class="letter-text">
+            "Draga Ana,
+Stiam ca vei spune DA
+Te iubesccccc!!!!
+Daca vezi aceasta scrisoare inseamna ca ai vazut site ul pe care l am facut,sper ca ti a placuttttt!Ti am pregatit mai multe surprize pe parcursul zilei de 14 februarie,sunt sigur ca iti vor placea toate(sper).Ma bucur extrem de mult  ca ai ales sa fi valentina mea si sper ca acest valentines day sa il intreaca pe cel de anul trecut!Cam atat este de spus in aceasta scrisoare,ne vedem pe 14 iubire,te iubesc!"
+        </div>
+        <button class="btn-main" onclick="backToMain()" style="margin-top: 15px;">Înapoi ❤️</button>
+    </div>
+
+    <div class="card hidden" id="stepSuccess">
+        <h1>Yeeey! ❤️</h1>
+        <img src="https://i.postimg.cc/SxQcvK1q/IMG-7185.jpg" class="photo-frame">
+        <p>Stiam ca vei spune da!!!!!!!
+           Te iubesccccc!!!!❤️❤️❤️<br> Abia astept data de 14!</p>
+    </div>
+
+    <script>
+        let noClicks = 0;
+        const maxClicks = 6;
+
+        function showLetter() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepLetter').classList.remove('hidden');
+        }
+
+        function backToMain() {
+            document.getElementById('stepLetter').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+        }
+
+        function handleNoEffect() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            noClicks++;
+
+            if (noClicks >= maxClicks) {
+                noBtn.style.display = 'none';
+            } else {
+                // Micșorează butonul NU
+                let noScale = 1 - (noClicks * 0.15);
+                noBtn.style.transform = `scale(${noScale})`;
+                noBtn.style.opacity = 1 - (noClicks * 0.1);
+            }
+
+            // Mărește butonul DA
+            let yesScale = 1 + (noClicks * 0.4);
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function celebrate() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepLetter').classList.add('hidden');
+            document.getElementById('stepSuccess').classList.remove('hidden');
+            
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff2e63', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
